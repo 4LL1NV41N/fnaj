@@ -114,7 +114,9 @@ def timer_clock():
     door1_close_timer = 0
     door2_close_timer = 0
     cam_close_timer = 0
-    gerg_vent_timer = 0
+    john_danger_timer = 0
+    greg_danger_timer = 0
+    gerg_danger_timer = 0
 
     timer_val = 360
 
@@ -211,10 +213,10 @@ def timer_clock():
             cam1_john = ""
             cam2_john = ""
             cam4_john = ""
-        if cam_pos[0] == 5:
+        '''if cam_pos[0] == 5:
             cam1_john = ""
             cam2_john = ""
-            cam4_john = ""
+            cam4_john = ""'''
     
         if cam_pos[1] == 1:
             cam1_greg = " Greg"
@@ -232,19 +234,19 @@ def timer_clock():
             cam1_greg = ""
             cam3_greg = ""
             cam5_greg = ""
-        if cam_pos[1] == 5:
+        '''if cam_pos[1] == 5:
             cam1_greg = ""
             cam3_greg = ""
-            cam5_greg = ""
+            cam5_greg = ""'''
 
         if cam_pos[2] == 1:
             cam1_gerg = " Gerg"
             vent_gerg = ""
-        if cam_pos[2] == 2:
+        '''if cam_pos[2] == 2:
             cam1_gerg = ""
-            vent_gerg = " Gerg"
+            vent_gerg = " Gerg"'''
         
-        if cam_pos[0] == 6:
+        '''if cam_pos[0] == 6:
             if door1_close_timer <= 8-night_no:
                 cam_pos[0] = 1
                 cam1_john = ""
@@ -275,26 +277,57 @@ def timer_clock():
                 #print(f"cam open: {cam_open}")
             else:
                 dead = True
-                death_cause = "Gerg"
-
-        if power == 0:
-            dead = True
-            death_cause = "No more power."
+                death_cause = "Gerg"'''
         
-        '''print(gerg_vent_timer)
-        print(cam_close_timer)
-        if cam_pos[2] == 2:
-            gerg_vent_timer += 1
-            if gerg_vent_timer >= 7:
-                if cam_close_timer <= 2:
+        if cam_pos[0] >= 5:
+            john_danger_timer += 1
+            if door1_close_timer >= 1:
+                if john_danger_timer <= 5:
+                    cam_pos[0] = 1
+                    cam1_john = ""
+                    cam2_john = ""
+                    cam4_john = ""
+                    dead = False
+                    john_danger_timer = 0
+                else:
+                    dead = True
+                    death_cause = "John"
+            
+        if cam_pos[1] >= 5:
+            greg_danger_timer += 1
+            if door2_close_timer >= 1:
+                if greg_danger_timer <= 5:
+                    cam_pos[1] = 1
+                    cam1_john = ""
+                    cam2_john = ""
+                    cam4_john = ""
+                    dead = False
+                    greg_danger_timer = 0
+                else:
+                    dead = True
+                    death_cause = "Greg"
+        
+        if cam_pos[2] >= 2:
+            gerg_danger_timer += 1
+            if cam_timer >= 1:
+
+                print(f"\n{gerg_danger_timer}")
+                print(cam_timer)
+
+                if gerg_danger_timer <= 5:
                     cam_pos[2] = 1
                     cam1_gerg = " Gerg"
                     vent_gerg = ""
                     cam_open = False
-                    #print(f"cam open: {cam_open}")
+                    gerg_danger_timer = 0
                 else:
                     dead = True
-                    death_cause = "Gerg"'''
+                    death_cause = "Gerg"
+        
+
+        if power == 0:
+            dead = True
+            death_cause = "No more power."
 
 
         if dead == True:
